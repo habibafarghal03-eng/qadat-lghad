@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قادة الغد | نحمل هم الأمة و نقود إلى التغيير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#0E3B2E;
+    --green-mid:#16513F;
+    --gold:#C9A227;
+    --gold-light:#E7C766;
+    --blue:#155FD6;
+    --cream:#FBF8F1;
+    --ink:#15241D;
+    --line:#E4DFD0;
+    --radius:18px;
+    --shadow:0 14px 40px -16px rgba(14,59,46,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Tajawal',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    line-height:1.7;
+  }
+  h1,h2,h3,h4,.display{font-family:'Cairo',sans-serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* subtle geometric pattern */
+  .pattern-bg{
+    position:absolute; inset:0; opacity:.05; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%230E3B2E' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 14 L66 40 L40 66 L14 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; right:0; left:0; z-index:100;
+    background:rgba(251,248,241,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:.3s;
+  }
+  .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Cairo',sans-serif;font-weight:800;font-size:1.25rem;color:var(--green-deep);}
+  .brand-mark{width:38px;height:38px;flex:none;}
+  nav ul{list-style:none;display:flex;gap:28px;}
+  nav a{font-weight:500;font-size:.95rem;position:relative;padding:4px 0;}
+  nav a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold);transition:.3s;}
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;}
+  .nav-toggle span{width:24px;height:2px;background:var(--green-deep);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:linear-gradient(160deg,var(--green-deep) 0%, var(--green-mid) 55%, #0a2e23 100%);
+    color:#fff;
+    overflow:hidden;
+    padding:120px 0 80px;
+  }
+  .hero .pattern-bg{opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E7C766' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Cpath d='M40 14 L66 40 L40 66 L14 40 Z'/%3E%3C/g%3E%3C/svg%3E");}
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--gold-light); font-weight:700; font-size:.85rem;
+    letter-spacing:.5px; margin-bottom:18px;
+  }
+  .eyebrow svg{width:18px;height:18px;}
+  .hero h1{
+    font-size:clamp(2.4rem,5.5vw,4.2rem);
+    font-weight:900; line-height:1.15; margin-bottom:18px;
+  }
+  .hero h1 span{color:var(--gold-light);}
+  .hero .tagline{
+    font-size:1.25rem; font-weight:500; color:#E9E4D2;
+    border-right:3px solid var(--gold); padding-right:16px; margin-bottom:32px;
+    max-width:520px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    padding:14px 30px;border-radius:999px;font-weight:700;font-size:.95rem;
+    display:inline-flex;align-items:center;gap:8px;transition:.3s;
+  }
+  .btn-gold{background:var(--gold);color:var(--green-deep);}
+  .btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+  .btn-outline{border:1.5px solid rgba(255,255,255,.5);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff;}
+
+  /* video arch frame - signature element */
+  .video-frame{
+    position:relative;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(231,199,102,.35);
+    border-radius:50% 50% 14px 14px / 60% 60% 14px 14px;
+    padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .video-inner{
+    border-radius:50% 50% 10px 10px / 60% 60% 10px 10px;
+    overflow:hidden; aspect-ratio:4/5; position:relative;
+    background:radial-gradient(circle at 50% 35%, #1d5945 0%, #0c2c22 80%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .video-inner video,.video-inner iframe{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border:0;}
+  .play-btn{
+    position:relative;z-index:2;
+    width:78px;height:78px;border-radius:50%;
+    background:var(--gold); color:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 14px rgba(201,162,39,.15);
+    transition:.3s;
+  }
+  .play-btn:hover{transform:scale(1.08);}
+  .video-caption{
+    position:absolute;bottom:24px;right:0;left:0;text-align:center;
+    color:#cfd9d2;font-size:.85rem;
+  }
+  .upload-row{display:flex;justify-content:center;gap:10px;margin-top:14px;}
+  .chip-btn{
+    font-size:.78rem;padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.25);
+  }
+  .chip-btn:hover{background:rgba(255,255,255,.18);}
+
+  /* scroll reveal */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* section headers */
+  section{position:relative;padding:100px 0;}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 56px;}
+  .sec-eyebrow{
+    color:var(--blue); font-weight:700; font-size:.85rem; letter-spacing:1px;
+    display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;
+  }
+  .sec-eyebrow::before,.sec-eyebrow::after{content:'';width:30px;height:1px;background:var(--gold);}
+  .sec-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--green-deep);font-weight:800;margin-bottom:14px;}
+  .sec-head p{color:#5b6a62;font-size:1.05rem;}
+
+  /* ===== ABOUT ===== */
+  .about{background:#fff;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .about-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px; position:relative; overflow:hidden;
+  }
+  .about-card h3{color:var(--green-deep);font-size:1.3rem;margin-bottom:10px;}
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;}
+  .stat{text-align:center;background:var(--green-deep);color:#fff;border-radius:14px;padding:20px 10px;}
+  .stat b{display:block;font-family:'Cairo',sans-serif;font-size:1.8rem;color:var(--gold-light);}
+  .stat span{font-size:.8rem;opacity:.85;}
+  .logos-row{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+  .logo-slot{
+    width:90px;height:90px;border-radius:16px;border:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+    color:#9aa79f;font-size:.7rem;text-align:center;background:#fff;
+  }
+  .logo-slot svg{width:28px;height:28px;}
+
+  /* ===== TEAM ===== */
+  .team{background:var(--cream);}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;}
+  .team-card{
+    background:#fff; border-radius:var(--radius); padding:0; overflow:hidden;
+    border:1px solid var(--line); box-shadow:var(--shadow);
+    transition:.4s; text-align:center;
+  }
+  .team-card:hover{transform:translateY(-8px);}
+  .avatar{
+    height:150px; background:linear-gradient(135deg,var(--green-deep),var(--green-mid));
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .avatar::after{
+    content:''; position:absolute;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%23E7C766' stroke-opacity='.3'/%3E%3C/svg%3E");
+    opacity:.5;
+  }
+  .avatar span{
+    position:relative;z-index:1;
+    width:64px;height:64px;border-radius:50%;background:var(--gold);
+    color:var(--green-deep); font-family:'Cairo',sans-serif;font-weight:800;font-size:1.3rem;
+    display:flex;align-items:center;justify-content:center;
+    border:3px solid rgba(255,255,255,.5);
+  }
+  .team-body{padding:20px;}
+  .team-body h4{font-size:1.05rem;color:var(--green-deep);margin-bottom:4px;}
+  .role-badge{
+    display:inline-block;font-size:.78rem;color:var(--blue);
+    background:#EAF1FD;padding:4px 12px;border-radius:999px;margin-top:6px;font-weight:600;
+  }
+  .leader .avatar{background:linear-gradient(135deg,var(--gold),var(--gold-light));}
+  .leader .avatar span{background:var(--green-deep);color:var(--gold-light);}
+  .leader .role-badge{background:#FBF1D7;color:#9c7a0c;}
+
+  /* ===== WORK ===== */
+  .work{background:#fff;}
+  .tabs{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap;}
+  .tab-btn{
+    padding:11px 24px;border-radius:999px;font-weight:700;font-size:.92rem;
+    background:var(--cream);color:var(--green-deep);border:1px solid var(--line);transition:.3s;
+  }
+  .tab-btn.active{background:var(--green-deep);color:#fff;border-color:var(--green-deep);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .media-card{
+    border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    background:var(--cream); transition:.35s; position:relative;
+  }
+  .media-card:hover{box-shadow:var(--shadow); transform:translateY(-5px);}
+  .media-thumb{
+    aspect-ratio:16/10; background:linear-gradient(135deg,#dfe7e0,#cfd9d2);
+    display:flex;align-items:center;justify-content:center;color:#7c8c82;position:relative;
+  }
+  .media-thumb svg{width:36px;height:36px;}
+  .media-info{padding:16px;}
+  .media-info h5{color:var(--green-deep);font-size:1rem;margin-bottom:4px;}
+  .media-info p{font-size:.82rem;color:#7c8c82;}
+  .media-actions{display:flex;gap:8px;padding:0 16px 16px;}
+  .mini-btn{
+    flex:1; text-align:center; padding:8px; border-radius:8px; font-size:.8rem; font-weight:700;
+  }
+  .mini-btn.primary{background:var(--blue);color:#fff;}
+  .mini-btn.ghost{background:#fff;border:1px solid var(--line);color:var(--green-deep);}
+  .add-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    border:2px dashed var(--line); border-radius:16px; min-height:220px;
+    color:#8a9a90; font-weight:600; background:#fff; text-align:center; padding:20px;
+  }
+  .add-card:hover{border-color:var(--gold); color:var(--gold);}
+  .add-card svg{width:30px;height:30px;}
+  .hidden-input{display:none;}
+
+  /* ===== REPORTS ===== */
+  .reports{background:var(--cream);}
+  .report-row{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:14px;
+  }
+  .report-row .r-info{display:flex;align-items:center;gap:14px;}
+  .r-icon{width:44px;height:44px;border-radius:10px;background:#EAF1FD;color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;}
+  .r-icon svg{width:22px;height:22px;}
+  .report-row h5{color:var(--green-deep);font-size:.98rem;}
+  .report-row span{font-size:.78rem;color:#8a9a90;}
+
+  /* ===== COMMENTS ===== */
+  .comments{background:#fff;}
+  .comment-form{
+    background:var(--cream); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; max-width:680px; margin:0 auto 40px; display:grid; gap:14px;
+  }
+  .comment-form input, .comment-form textarea{
+    padding:13px 16px; border-radius:10px; border:1px solid var(--line); font-family:inherit; font-size:.95rem; background:#fff;
+  }
+  .comment-form textarea{min-height:100px; resize:vertical;}
+  .comment-list{max-width:680px;margin:0 auto;display:grid;gap:16px;}
+  .comment-item{
+    background:var(--cream); border-radius:14px; padding:18px 20px; border:1px solid var(--line);
+    display:flex; gap:14px;
+  }
+  .c-avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--green-deep);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-family:'Cairo',sans-serif;
+  }
+  .c-name{font-weight:700;color:var(--green-deep);font-size:.92rem;}
+  .c-date{font-size:.74rem;color:#9aa79f;margin-right:8px;}
+  .c-text{font-size:.9rem;color:#3c4a42;margin-top:4px;}
+
+  /* ===== THANKS ===== */
+  .thanks{
+    background:linear-gradient(135deg,var(--green-deep),#0a2e23);
+    color:#fff; text-align:center;
+  }
+  .thanks .pattern-bg{opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E7C766' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3C/g%3E%3C/svg%3E");}
+  .thanks-badge{
+    width:70px;height:70px;border-radius:50%;background:rgba(231,199,102,.15);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border:1px solid var(--gold);
+  }
+  .thanks h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:14px;}
+  .thanks p{max-width:600px;margin:0 auto;color:#cfd9d2;font-size:1.05rem;}
+  .thanks .name{color:var(--gold-light);font-weight:800;font-family:'Cairo',sans-serif;}
+
+  /* ===== FOOTER ===== */
+  footer{background:#0a2e23;color:#cfd9d2;padding:60px 0 24px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .foot-brand b{font-family:'Cairo',sans-serif;color:#fff;font-size:1.2rem;}
+  .foot-tagline{font-size:.92rem;color:#9fb0a6;max-width:320px;}
+  footer h6{color:#fff;font-size:.95rem;margin-bottom:14px;font-family:'Cairo',sans-serif;}
+  footer ul{list-style:none;display:grid;gap:9px;}
+  footer ul a{font-size:.88rem;color:#aebcb3;}
+  footer ul a:hover{color:var(--gold-light);}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.08); padding-top:22px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#8fa097;
+  }
+
+  /* responsive */
+  @media(max-width:880px){
+    nav ul{
+      position:fixed; inset:64px 16px auto 16px; background:#fff; border-radius:16px;
+      flex-direction:column; padding:18px; box-shadow:var(--shadow);
+      transform:translateY(-12px); opacity:0; pointer-events:none; transition:.3s;
+    }
+    nav ul.open{transform:none; opacity:1; pointer-events:auto;}
+    .nav-toggle{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding-top:110px;}
+    .about-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none"><path d="M24 2 44 24 24 46 4 24Z" stroke="#C9A227" stroke-width="2"/><path d="M24 12 36 24 24 36 12 24Z" fill="#0E3B2E"/><path d="M24 18 30 24 24 30 18 24Z" fill="#C9A227"/></svg>
+      قادة الغد
+    </div>
+    <nav><ul id="navList">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#team">فريقنا</a></li>
+      <li><a href="#work">أعمالنا</a></li>
+      <li><a href="#reports">التقارير</a></li>
+      <li><a href="#comments">آراؤكم</a></li>
+    </ul></nav>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة"><span></span><span></span><span></span></button>
+    <button id="downloadBtn" style="background:var(--green-deep);color:#fff;border:none;font-size:.78rem;padding:9px 16px;border-radius:999px;font-weight:700;white-space:nowrap;">⬇️ تنزيل نسخة محدّثة</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="pattern-bg"></div>
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 14.5 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9.5 9Z"/></svg>
+        مجموعة شبابية للتربية الإسلامية
+      </div>
+      <h1>قادة <span>الغد</span></h1>
+      <p class="tagline">"نحمل هم الأمة و نقود إلى التغيير"</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-gold">شاهد أعمالنا</a>
+        <a href="#about" class="btn btn-outline">تعرّف علينا</a>
+      </div>
+    </div>
+
+    <div class="reveal in" style="transition-delay:.15s">
+      <div class="video-frame">
+        <div class="video-inner" id="videoInner">
+          <button class="play-btn" id="playBtn" aria-label="تشغيل الفيديو التعريفي">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="video-caption">الفيديو التعريفي لمجموعة قادة الغد</div>
+        </div>
+        <div class="upload-row">
+          <label class="chip-btn">📹 إضافة الفيديو التعريفي
+            <input type="file" accept="video/*" class="hidden-input" id="heroVideoInput">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">تعريف بمجموعتنا</div>
+      <h2>من نحن</h2>
+      <p>نحو جيل واعٍ، مسؤول، يحمل رسالة الإسلام بفهم وحكمة.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-card">
+          <h3>رسالتنا</h3>
+          <p>"قادة الغد" مجموعة شبابية مدرسية تُعنى بالتربية الإسلامية، تسعى إلى تكوين جيل من الشباب الواعي المسؤول، القادر على حمل هم أمته والمساهمة في تغييرها نحو الأفضل، من خلال الأنشطة التربوية والعروض الهادفة والبحث المستمر عن المعرفة الصحيحة.</p>
+          <div class="logos-row">
+            <div class="logo-slot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              شعار المجموعة
+            </div>
+            <div class="logo-slot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="1.6"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+              شعار المؤسسة
+            </div>
+            <div class="logo-slot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#0E3B2E" stroke-width="1.6"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              شعار الجمعية
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.1s">
+        <div class="about-stats">
+          <div class="stat"><b>5</b><span>أعضاء الفريق</span></div>
+          <div class="stat"><b>+10</b><span>عرض و نشاط</span></div>
+          <div class="stat"><b>1</b><span>رسالة موحّدة</span></div>
+        </div>
+        <div class="about-card" style="margin-top:20px;">
+          <h3>قيمنا</h3>
+          <p style="font-size:.92rem">الإخلاص في العمل، الجدية في البحث، الإبداع في الطرح، والتعاون كفريق واحد يخدم رسالة واحدة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">فريق العمل</div>
+      <h2>أعضاء مجموعة قادة الغد</h2>
+      <p>كل عضو يحمل دوراً يكمّل الآخر، لتكون الصورة النهائية متكاملة ومتقنة.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card leader reveal">
+        <div class="avatar"><span>م.م</span></div>
+        <div class="team-body">
+          <h4>ملاك موساوي</h4>
+          <span class="role-badge">قائدة المجموعة</span>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:.05s">
+        <div class="avatar"><span>ح.ف</span></div>
+        <div class="team-body">
+          <h4>حبيبة فرغال</h4>
+          <span class="role-badge">البحث عن أفكار جديدة وإبداعية</span>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:.1s">
+        <div class="avatar"><span>ك.م</span></div>
+        <div class="team-body">
+          <h4>كوثر محفوظ</h4>
+          <span class="role-badge">البحث وتدقيق المعلومات</span>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:.15s">
+        <div class="avatar"><span>م.ح</span></div>
+        <div class="team-body">
+          <h4>ملاك حجير</h4>
+          <span class="role-badge">إعداد وتجميل العروض</span>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:.2s">
+        <div class="avatar"><span>أ.ب</span></div>
+        <div class="team-body">
+          <h4>آدم بن عمر</h4>
+          <span class="role-badge">المسؤول التقني والتكنولوجي</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK ===== -->
+<section class="work" id="work">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">معرض أعمالنا</div>
+      <h2>الفيديوهات، الصور والعروض التقديمية</h2>
+      <p>كل ما أنجزته المجموعة من أنشطة وعروض في مكان واحد.</p>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="videos">🎬 الفيديوهات</button>
+      <button class="tab-btn" data-tab="photos">🖼️ الصور والأنشطة</button>
+      <button class="tab-btn" data-tab="slides">📊 العروض التقديمية</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-videos">
+      <div class="grid-3" id="videosGrid">
+        <div class="media-card">
+          <div class="media-thumb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="media-info"><h5>الفيديو التعريفي للمجموعة</h5><p>نشاط تعريفي</p></div>
+        </div>
+        <label class="add-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          إضافة فيديو جديد
+          <input type="file" accept="video/*" class="hidden-input" data-target="videosGrid" data-type="video">
+        </label>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-photos">
+      <div class="grid-3" id="photosGrid">
+        <div class="media-card">
+          <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+          <div class="media-info"><h5>من أنشطة المجموعة</h5><p>صورة توضيحية</p></div>
+        </div>
+        <label class="add-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          إضافة صورة جديدة
+          <input type="file" accept="image/*" class="hidden-input" data-target="photosGrid" data-type="image">
+        </label>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-slides">
+      <div class="grid-3" id="slidesGrid">
+        <div class="media-card">
+          <div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="media-info"><h5>عرض تعريفي بالمجموعة</h5><p>PowerPoint</p></div>
+          <div class="media-actions">
+            <a href="#" class="mini-btn ghost">معاينة</a>
+            <a href="#" class="mini-btn primary">تحميل</a>
+          </div>
+        </div>
+        <label class="add-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          إضافة عرض تقديمي
+          <input type="file" accept=".ppt,.pptx,.pdf" class="hidden-input" data-target="slidesGrid" data-type="slide">
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REPORTS ===== -->
+<section class="reports" id="reports">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">قسم التقارير</div>
+      <h2>تقارير الأنشطة</h2>
+      <p>أرفقي تقاريرك الخاصة بكل نشاط أو لقاء لتوثيق مسيرة المجموعة.</p>
+    </div>
+
+    <div id="reportsList" class="reveal">
+      <div class="report-row">
+        <div class="r-info">
+          <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></div>
+          <div><h5>تقرير اللقاء التعريفي الأول</h5><span>تقرير نشاط</span></div>
+        </div>
+        <a href="#" class="mini-btn primary" style="padding:9px 18px;">عرض</a>
+      </div>
+    </div>
+
+    <label class="add-card reveal" style="max-width:420px;margin:24px auto 0;min-height:140px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      إضافة تقرير جديد (PDF / Word)
+      <input type="file" accept=".pdf,.doc,.docx" class="hidden-input" id="reportInput">
+    </label>
+  </div>
+</section>
+
+<!-- ===== COMMENTS ===== -->
+<section class="comments" id="comments">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">رأيك يهمنا</div>
+      <h2>التعليقات على محتوياتنا</h2>
+      <p>شاركونا ملاحظاتكم وانطباعاتكم حول أنشطة المجموعة.</p>
+    </div>
+
+    <form class="comment-form reveal" id="commentForm">
+      <input type="text" id="cName" placeholder="الاسم" required>
+      <textarea id="cText" placeholder="اكتب تعليقك هنا..." required></textarea>
+      <button type="submit" class="btn btn-gold" style="background:var(--blue);color:#fff;justify-self:start;">إرسال التعليق</button>
+    </form>
+
+    <div class="comment-list reveal" id="commentList">
+      <div class="comment-item">
+        <div class="c-avatar">ط</div>
+        <div>
+          <span class="c-name">طالبة من المدرسة</span><span class="c-date">منذ أسبوع</span>
+          <p class="c-text">عمل رائع ومجهود يستحق التقدير، بارك الله فيكم وفي جهودكم.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THANKS ===== -->
+<section class="thanks">
+  <div class="pattern-bg"></div>
+  <div class="container reveal" style="position:relative;">
+    <div class="thanks-badge">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#E7C766" stroke-width="1.8"><path d="M12 2 14.5 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9.5 9Z"/></svg>
+    </div>
+    <h2>شكر وتقدير</h2>
+    <p>نتقدم بجزيل الشكر والامتنان إلى أستاذنا الفاضل <span class="name">شهيد خليل</span> على دعمه المتواصل وتوجيهاته القيّمة التي كانت نوراً يضيء طريق هذه المجموعة، فجزاه الله عنا كل خير.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none"><path d="M24 2 44 24 24 46 4 24Z" stroke="#C9A227" stroke-width="2"/><path d="M24 14 34 24 24 34 14 24Z" fill="#C9A227" fill-opacity=".25"/></svg>
+          <b>قادة الغد</b>
+        </div>
+        <p class="foot-tagline">"نحمل هم الأمة و نقود إلى التغيير" — مجموعة شبابية مدرسية للتربية الإسلامية تسعى لبناء جيل واعٍ ومسؤول.</p>
+      </div>
+      <div>
+        <h6>روابط سريعة</h6>
+        <ul>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#team">فريقنا</a></li>
+          <li><a href="#work">أعمالنا</a></li>
+          <li><a href="#reports">التقارير</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>تواصلوا معنا</h6>
+        <ul>
+          <li><a href="#comments">اترك تعليقاً</a></li>
+          <li><a href="#home">إلى الأعلى</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 قادة الغد. جميع الحقوق محفوظة.</span>
+      <span>صُنع بمحبة من أجل غدٍ أفضل 🌙</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navList = document.getElementById('navList');
+  navToggle.addEventListener('click', ()=> navList.classList.toggle('open'));
+  navList.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navList.classList.remove('open')));
+
+  // header shrink shadow
+  window.addEventListener('scroll', ()=>{
+    document.querySelector('header').style.boxShadow = window.scrollY>30 ? '0 6px 24px -10px rgba(0,0,0,.15)' : 'none';
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // helper: read file as base64 data URL (persists when the page is saved/downloaded)
+  function readAsDataURL(file){
+    return new Promise((resolve,reject)=>{
+      const r = new FileReader();
+      r.onload = ()=> resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+  }
+
+  // hero video upload
+  document.getElementById('heroVideoInput').addEventListener('change', async function(e){
+    const file = e.target.files[0]; if(!file) return;
+    const url = await readAsDataURL(file);
+    const inner = document.getElementById('videoInner');
+    inner.innerHTML = `<video src="${url}" controls autoplay></video>`;
+  });
+  document.getElementById('playBtn').addEventListener('click', function(){
+    document.getElementById('heroVideoInput').click();
+  });
+
+  // tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // generic media upload -> insert card before the add-card
+  document.querySelectorAll('input[data-target]').forEach(input=>{
+    input.addEventListener('change', async function(e){
+      const file = e.target.files[0]; if(!file) return;
+      const grid = document.getElementById(input.dataset.target);
+      const addCard = input.closest('.add-card');
+      const url = await readAsDataURL(file);
+      const card = document.createElement('div');
+      card.className = 'media-card';
+      let thumbHtml = '';
+      if(input.dataset.type === 'image'){
+        thumbHtml = `<div class="media-thumb" style="padding:0;"><img src="${url}" style="width:100%;height:100%;object-fit:cover;"></div>`;
+      } else if(input.dataset.type === 'video'){
+        thumbHtml = `<div class="media-thumb" style="padding:0;"><video src="${url}" style="width:100%;height:100%;object-fit:cover;" muted></video></div>`;
+      } else {
+        thumbHtml = `<div class="media-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="media-info"><h5>${file.name}</h5><p>تم الإضافة الآن</p></div>
+          <div class="media-actions"><a href="${url}" target="_blank" class="mini-btn ghost">معاينة</a><a href="${url}" download="${file.name}" class="mini-btn primary">تحميل</a></div>`;
+        card.innerHTML = thumbHtml;
+        grid.insertBefore(card, addCard);
+        input.value='';
+        return;
+      }
+      card.innerHTML = thumbHtml + `<div class="media-info"><h5>${file.name}</h5><p>تم الإضافة الآن</p></div>`;
+      grid.insertBefore(card, addCard);
+      input.value='';
+    });
+  });
+
+  // report upload
+  document.getElementById('reportInput').addEventListener('change', async function(e){
+    const file = e.target.files[0]; if(!file) return;
+    const url = await readAsDataURL(file);
+    const row = document.createElement('div');
+    row.className = 'report-row';
+    row.innerHTML = `
+      <div class="r-info">
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg></div>
+        <div><h5>${file.name}</h5><span>أُضيف الآن</span></div>
+      </div>
+      <a href="${url}" target="_blank" class="mini-btn primary" style="padding:9px 18px;">عرض</a>`;
+    document.getElementById('reportsList').appendChild(row);
+    e.target.value='';
+  });
+
+  // comments
+  document.getElementById('commentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim();
+    const text = document.getElementById('cText').value.trim();
+    if(!name || !text) return;
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+    const initial = name.trim()[0] || '؟';
+    item.innerHTML = `
+      <div class="c-avatar">${initial}</div>
+      <div>
+        <span class="c-name">${name}</span><span class="c-date">الآن</span>
+        <p class="c-text">${text}</p>
+      </div>`;
+    document.getElementById('commentList').prepend(item);
+    this.reset();
+  });
+  // download current page (with all additions) as a new HTML file
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    const clone = document.documentElement.cloneNode(true);
+    // remove file input values references (not needed, inputs are empty anyway) and reset "open" nav state
+    clone.querySelector('#navList')?.classList.remove('open');
+    const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([htmlContent], {type:'text/html;charset=utf-8'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'قادة-الغد-موقع-محدث.html';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+</script>
+</body>
+</html>
